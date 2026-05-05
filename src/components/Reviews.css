@@ -1,0 +1,28 @@
+.reviews-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; }
+.review-card {
+  background: var(--white); border-radius: var(--radius-md);
+  padding: 36px 32px; box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(126,199,96,0.12);
+  transition: var(--transition); position: relative; overflow: hidden;
+}
+.review-card::before {
+  content: '"'; position: absolute; top: 16px; right: 24px;
+  font-family: 'Playfair Display', serif; font-size: 7rem;
+  color: var(--green-pale); line-height: 1; z-index: 0;
+}
+.review-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+.review-stars { display: flex; gap: 4px; margin-bottom: 20px; }
+.review-stars i { color: #f59e0b; font-size: 0.95rem; }
+.review-text { font-size: 0.97rem; line-height: 1.7; color: var(--text-mid); margin-bottom: 28px; position: relative; z-index: 1; }
+.review-author { display: flex; align-items: center; gap: 14px; }
+.author-avatar {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--green-bright), var(--green-deep));
+  display: flex; align-items: center; justify-content: center;
+  color: var(--white); font-family: 'Playfair Display', serif;
+  font-weight: 700; font-size: 1rem; flex-shrink: 0;
+}
+.author-info .name { font-weight: 600; color: var(--green-deep); font-size: 0.97rem; }
+.author-info .role { font-size: 0.82rem; color: var(--text-light); }
+
+@media (max-width: 900px) { .reviews-grid { grid-template-columns: 1fr; } }
